@@ -1,0 +1,46 @@
+import java.util.Arrays;
+
+public class MissingNumberFinder {
+
+    // Function to find the missing number
+    public static int findMissingNumber(int[] arr, int n) {
+        // Expected sum of first n numbers
+        long totalSum = (long) n * (n + 1) / 2;
+
+        // Sum of elements present in array
+        long arraySum = 0;
+        for (int num : arr) {
+            arraySum += num;
+        }
+
+        // Missing number is the difference
+        return (int)(totalSum - arraySum);
+    }
+
+    public static void main(String[] args) {
+        // Test cases
+        int[][] testCases = {
+            {1, 2, 4, 5},          // n = 5
+            {2, 3, 4, 5},          // n = 5
+            {1, 2, 3, 4},          // n = 5
+            {1},                   // n = 2
+        };
+
+        int[] nValues = {5, 5, 5, 2};
+
+        for (int i = 0; i < testCases.length; i++) {
+            int result = findMissingNumber(testCases[i], nValues[i]);
+            System.out.println("Input: " + Arrays.toString(testCases[i]));
+            System.out.println("Missing number: " + result);
+            System.out.println();
+        }
+
+        // Large case demonstration (not printing the full array for performance)
+        int n = 1000000;
+        int[] bigArray = new int[n-1];
+        for (int i = 1; i < n; i++) {
+            bigArray[i-1] = i;
+        }
+        System.out.println("Missing number in big case: " + findMissingNumber(bigArray, n));
+    }
+}
